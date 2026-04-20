@@ -1,0 +1,18 @@
+# Keep the Docker build context small and clean
+data/
+checkpoints/
+logs/
+results/
+notebooks/
+tests/
+*.pyc
+__pycache__/
+.pytest_cache/
+.git/
+.gitignore
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+*.RData
+*.parquet

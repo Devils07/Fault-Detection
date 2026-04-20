@@ -1,0 +1,29 @@
+# Core ML
+torch>=2.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+pyarrow>=14.0.0
+
+# Data loading
+pyreadr>=0.5.0          # .RData file reading
+requests>=2.31.0
+tqdm>=4.66.0
+PyYAML>=6.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.13.0
+
+# API / Deployment
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+python-multipart>=0.0.9
+
+# Notebooks (optional, for EDA)
+jupyter>=1.0.0
+ipykernel>=6.29.0
+
+# Testing (optional)
+pytest>=8.0.0

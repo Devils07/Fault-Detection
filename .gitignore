@@ -1,0 +1,32 @@
+# Data files - never commit these, they're huge
+data/raw/
+data/processed/
+*.RData
+*.parquet
+
+# Model artifacts
+checkpoints/
+logs/
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+myenvi/
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/

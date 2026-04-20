@@ -1,0 +1,29 @@
+version: "3.9"
+
+# Bring up the full inference service with one command:
+#     docker-compose -f deployment/docker-compose.yml up --build
+#
+# Requires a trained checkpoint at checkpoints/<run-name>/best.pt + scaler.pkl
+# Override RUN_NAME at the command line:
+#     RUN_NAME=bilstm_20260115_143000 docker-compose up
+
+services:
+  tep-api:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    image: tep-fault-detection:latest
+    container_name: tep-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount checkpoints directory read-only
+      - ../checkpoints:/app/checkpoints:ro
+    environment:
+      MODEL_CHECKPOINT: /app/checkpoints/${RUN_NAME:-bilstm_latest}/best.pt
+      SCALER_PATH:      /app/checkpoints/${RUN_NAME:-bilstm_latest}/scaler.pkl
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
